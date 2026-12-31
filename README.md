@@ -1,37 +1,29 @@
 # Waveshare ESP32-C6 1.47"
 
-Projekte für das Waveshare **ESP32-C6-LCD-1.47** (172 × 320, ST7789, 4 MB Flash, RGB-LED).
+Contains **Flitz hüpft** (Flitz hops), a small jump'n'run for the Waveshare ESP32-C6-LCD-1.47 (172 × 320, RGB LED). Flitz runs through a random world by itself, the BOOT button makes it jump. The high score is kept after switching off.
 
-## Flitz hüpft
+## Key points
 
-Ein Jump'n'Run im Querformat. Flitz läuft von allein, die Welt wird zufällig erzeugt.
+- **Short press:** small jump, **hold:** high jump
+- Coin 10 points, spiked ball from above 25 points, every metre 1 point
+- LED: yellow = coin, green = hit, red = game over
 
-- **BOOT-Taste kurz tippen:** kleiner Sprung
-- **BOOT-Taste halten:** hoher Sprung
-- Münzen: 10 Punkte, Stachelkugel von oben: 25 Punkte, jeder Meter: 1 Punkt
-- Der Rekord bleibt nach dem Ausschalten erhalten (NVS).
-- RGB-LED: gelb = Münze, grün = Treffer, rot = Game Over
+## Build and flash
 
-## Bauen und Flashen
-
-Voraussetzung: PlatformIO (pioarduino, Arduino-ESP32 3.3).
+With PlatformIO (pioarduino, Arduino-ESP32 3.3):
 
 ```
 pio run -t upload
 ```
 
-Falls der Upload nicht startet: BOOT gedrückt halten, kurz RESET drücken, BOOT loslassen.
+If the upload does not start: hold BOOT, press RESET briefly, release BOOT.
 
-## Pins
-
-| Funktion | GPIO |
+| Function | GPIO |
 |---|---|
 | LCD MOSI / SCLK | 6 / 7 |
 | LCD CS / DC / RST | 14 / 15 / 21 |
-| Hintergrundlicht (PWM, ~50 %) | 22 |
-| RGB-LED (WS2812) | 8 |
-| BOOT-Taste | 9 |
+| Backlight | 22 |
+| RGB LED | 8 |
+| BOOT button | 9 |
 
-## Branch-Namen
-
-Nur zweistufig `präfix/name`, z. B. `feat/flitz-huepft`. Einmal pro Klon: `tools\git_hooks_einrichten.bat`.
+Branch names have two levels, e.g. `feat/flitz-huepft`; switch on the check once per clone with `tools\git_hooks_einrichten.bat`.
